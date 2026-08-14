@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodWise - Food Waste Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            🌱 FoodWise
+        </div>
+
+        <div class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#history">History</a>
+            <a href="#tips">Tips</a>
+        </div>
+    </nav>
+
+
+    <!-- Main Container -->
+    <main>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="hero">
+
+            <div class="hero-text">
+                <p class="small-title">FOOD WASTE TRACKER</p>
+
+                <h1>
+                    Reduce Waste.<br>
+                    Save Food. 🌱
+                </h1>
+
+                <p>
+                    Track your daily food waste and take small
+                    steps towards a more sustainable lifestyle.
+                </p>
+
+                <button class="primary-btn" onclick="openModal()">
+                    + Add Food Waste
+                </button>
+            </div>
+
+
+            <!-- Total Waste Card -->
+            <div class="total-card">
+
+                <div class="card-icon">🍽️</div>
+
+                <p>Today's Food Waste</p>
+
+                <h2 id="totalWaste">0 g</h2>
+
+                <span>Keep working towards zero waste!</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div>
+                    <h3 id="todayCount">0</h3>
+                    <p>Today's Entries</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">♻️</div>
+                <div>
+                    <h3 id="totalEntries">0</h3>
+                    <p>Total Entries</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div>
+                    <h3 id="goalText">0%</h3>
+                    <p>Waste Reduction Goal</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- History -->
+        <section id="history" class="history-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">YOUR RECORDS</p>
+                    <h2>Recent Food Waste</h2>
+                </div>
+
+                <button class="clear-btn" onclick="clearAll()">
+                    Clear All
+                </button>
+            </div>
+
+            <div id="wasteList" class="waste-list">
+
+                <div class="empty-state">
+                    <div>🌿</div>
+                    <h3>No food waste recorded</h3>
+                    <p>Start tracking your food waste today.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Tips -->
+        <section id="tips" class="tips-section">
+
+            <p class="small-title">SMART TIPS</p>
+
+            <h2>Simple Ways to Reduce Food Waste 💡</h2>
+
+            <div class="tips-grid">
+
+                <div class="tip-card">
+                    <span>🍳</span>
+                    <h3>Cook Smart</h3>
+                    <p>
+                        Prepare only the amount of food you actually need.
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <span>🧊</span>
+                    <h3>Store Properly</h3>
+                    <p>
+                        Store leftover food correctly to keep it fresh.
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <span>📅</span>
+                    <h3>Check Expiry</h3>
+                    <p>
+                        Check expiry dates regularly and use food on time.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Add Waste Modal -->
+    <div id="modal" class="modal">
+
+        <div class="modal-box">
+
+            <button class="close-btn" onclick="closeModal()">×</button>
+
+            <h2>Add Food Waste</h2>
+
+            <p class="modal-description">
+                Record the food that was wasted today.
+            </p>
+
+            <form id="wasteForm">
+
+                <label>Food Name</label>
+
+                <input
+                    type="text"
+                    id="foodName"
+                    placeholder="Eg: Rice"
+                    required
+                >
+
+
+                <label>Quantity (grams)</label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    placeholder="Eg: 250"
+                    min="1"
+                    required
+                >
+
+
+                <label>Reason</label>
+
+                <select id="reason">
+
+                    <option value="Leftover">
+                        Leftover
+                    </option>
+
+                    <option value="Excess Food">
+                        Excess Food
+                    </option>
+
+                    <option value="Expired">
+                        Expired
+                    </option>
+
+                    <option value="Didn't Like">
+                        Didn't Like
+                    </option>
+
+                </select>
+
+
+                <button type="submit" class="primary-btn">
+                    Save Waste
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        <h3>🌱 FoodWise</h3>
+
+        <p>
+            Track food. Reduce waste. Protect the planet.
+        </p>
+
+        <p class="copyright">
+            © 2026 FoodWise
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
